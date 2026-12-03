@@ -22,3 +22,5 @@ aside section,.control-tabs{border-color:var(--line)}label{color:#edf5ff;font-we
 .stage-top,.stage-bottom{z-index:3}button:disabled,input:disabled{opacity:.5;cursor:default}#openpose-light-note,#openpose-volume-note{padding:10px;border:1px solid #7ba4cc;border-radius:6px}#openpose-options[hidden],#hand-panel[hidden]{display:none}
 
 #openpose-json-result[hidden]{display:none}#openpose-json-data{max-height:240px;resize:vertical}
+
+.openpose-face-results{margin-top:28px}.source-story .example-open{max-width:520px}.pose-comparison-three{grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0}.pose-comparison-three img,.openpose-face-results img{aspect-ratio:1;object-fit:contain}.source-story figure{margin:0}.guide-callout p+p{margin-top:14px}@media(max-width:760px){.pose-comparison-three{grid-template-columns:1fr}.pose-comparison-three figure{max-width:520px;width:100%;margin-inline:auto}}
