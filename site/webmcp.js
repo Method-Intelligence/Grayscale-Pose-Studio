@@ -4,7 +4,7 @@ export async function registerPoseStudioTools(app) {
  const context = document.modelContext || navigator.modelContext;
  if (!context?.registerTool) { app.status('WebMCP is not supported by this browser. Manual controls remain available.'); return; }
  const lifetime = new AbortController();
- let busy=false, history=[], serial=0;
+ let busy=false, history=[];
  const clone=value=>JSON.parse(JSON.stringify(value));
  const object=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
  const enums=values=>({type:'string',enum:values});
@@ -28,7 +28,7 @@ export async function registerPoseStudioTools(app) {
   if(busy)return {error:'Another Pose Studio tool is running.'};
   busy=true;let before;
   try{validate(input,schema);if(options?.signal?.aborted)throw Error('Tool cancelled');if(write){before=clone(app.snapshot());app.show()}
-   const result=await fn(input);if(write)remember(before);return result;
+   const result=await fn(input);if(write){remember(before);if(result&&typeof result==='object'&&Object.hasOwn(result,'undoDepth'))result.undoDepth=history.length}return result;
   }catch(error){if(before){try{app.restore(before)}catch(restoreError){return {error:error.message,restoreError:restoreError.message}}}return {error:error.message}}
   finally{busy=false}
  }

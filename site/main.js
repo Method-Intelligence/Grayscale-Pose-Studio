@@ -1,4 +1,4 @@
-import {registerPoseStudioTools} from './webmcp.js';
+import {registerPoseStudioTools} from './webmcp.js?v=20261206-2';
 import {createOpenPoseRig} from './openpose.js';
 import * as T from '../libraries/three-0.180.0-assets-v1/three.module.min.js';
 import {createAssetSession} from '../libraries/three-0.180.0-assets-v1/MidomAssets.js';
